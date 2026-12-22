@@ -1,0 +1,20 @@
+name: Copy media from Wix
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/get-media.yml]
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash get-media.sh | tee log.txt && grep -q "All done" log.txt && rm log.txt
+      - run: file images/* files/* | grep -vE "JPEG|GIF|PDF" && exit 1 || true
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images files
+          git commit -m "Add photos and PDFs from Wix"
+          git push
