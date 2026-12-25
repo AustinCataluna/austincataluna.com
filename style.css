@@ -84,7 +84,10 @@ main { min-height: 70vh; }
 .hero-img.fit img { object-fit: contain; background: #fff; padding-right: 64px; }
 .two-col, .overview-item { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
 .two-col video { display: block; width: 100%; border-radius: var(--radius); background: #000; }
+.two-col video.tall { max-width: 360px; margin: 0 auto; }
+.prose p { max-width: 780px; }
 .two-col .track { border-radius: var(--radius); }
+.overview-item.solo { grid-template-columns: 1fr; max-width: 780px; }
 .overview-item + .overview-item { margin-top: 44px; }
 .overview-item h3 { margin: 0 0 8px; font-size: 1.3rem; }
 .overview-item p { margin: 0; }
